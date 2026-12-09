@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Notes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon">✦</span><div><strong>Smart Notes</strong><small>Your thoughts, organized</small></div></div>
+      <button class="new-note-btn" id="newNoteBtn">＋ New note</button>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" data-view="all">▤ <span>All notes</span><span class="count" id="allCount">0</span></button>
+      <button class="nav-item" data-view="pinned">☆ <span>Pinned</span><span class="count" id="pinnedCount">0</span></button>
+      <div class="side-label folder-heading">FOLDERS <button id="addFolderBtn" title="Add folder">＋</button></div>
+      <div id="folderList" class="folder-list"></div>
+      <div class="sidebar-bottom"><span class="status-dot"></span> Saved automatically in this browser</div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div><div class="eyebrow">PERSONAL WORKSPACE</div><h1 id="pageTitle">All notes</h1></div>
+        <div class="top-actions"><input id="searchInput" type="search" placeholder="Search notes..."><button class="mobile-new" id="mobileNewBtn">＋ New</button></div>
+      </header>
+      <section class="content">
+        <div class="toolbar"><p id="notesSubtitle">Capture ideas and keep them organized.</p><select id="sortSelect" aria-label="Sort notes"><option value="updated">Recently updated</option><option value="created">Date created</option><option value="title">Title A–Z</option></select></div>
+        <div id="notesGrid" class="notes-grid"></div>
+        <div id="emptyState" class="empty-state" hidden><div class="empty-icon">✎</div><h2 id="emptyTitle">Nothing here yet</h2><p id="emptyText">Create your first note and it will appear here.</p><button class="primary-btn" id="emptyCreateBtn">Create a note</button></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="noteModal" hidden>
+    <section class="note-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header"><div><div class="eyebrow">NOTE EDITOR</div><h2 id="modalTitle">Create a note</h2></div><button class="icon-btn" id="closeModalBtn" aria-label="Close">✕</button></div>
+      <label for="noteTitle">Title</label><input id="noteTitle" class="title-input" maxlength="100" placeholder="Give your note a title">
+      <label for="noteContent">Your note</label><textarea id="noteContent" placeholder="Start writing your thoughts..."></textarea>
+      <div class="form-row"><div class="field"><label for="noteFolder">Folder</label><select id="noteFolder"></select></div><div class="field"><label for="noteTags">Tags</label><input id="noteTags" placeholder="e.g. college, ideas, personal"></div></div>
+      <div class="modal-footer"><span id="saveMessage">Changes are saved when you click Save.</span><div><button class="secondary-btn" id="cancelBtn">Cancel</button><button class="primary-btn" id="saveNoteBtn">Save note</button></div></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

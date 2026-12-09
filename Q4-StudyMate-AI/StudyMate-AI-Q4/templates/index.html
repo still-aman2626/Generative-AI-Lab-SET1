@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyMate AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon">✦</span><div><b>StudyMate AI</b><small>Your learning companion</small></div></div>
+      <button class="new-chat" id="newChat">＋ New conversation</button>
+      <div class="side-title">YOUR ASSISTANT</div>
+      <div class="side-link active">✧ <span>Study Assistant</span></div>
+      <div class="side-note"><span class="green-dot"></span> Gemini AI connected through Flask</div>
+      <div class="side-bottom">Designed for students<br><small>Learn • Understand • Practice</small></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><span class="eyebrow">AI LEARNING WORKSPACE</span><h1>Study Assistant</h1></div><span class="online"><i></i> Ready to help</span></header>
+      <section class="chat-area">
+        <div class="welcome" id="welcome">
+          <div class="hero-icon">✦</div>
+          <h2>What would you like to learn today?</h2>
+          <p>Ask a question, explore a difficult concept, or practise for your exams.</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="Explain Generative AI in simple words with an example."><b>✧ Explain a concept</b><span>What is Generative AI?</span></button>
+            <button class="suggestion" data-prompt="Explain the difference between AI, Machine Learning and Deep Learning in a table."><b>▦ Compare topics</b><span>AI vs ML vs Deep Learning</span></button>
+            <button class="suggestion" data-prompt="Give me five beginner-level MCQs on DBMS with answers."><b>✓ Practise for exams</b><span>Generate DBMS MCQs</span></button>
+          </div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+      <form class="composer" id="chatForm">
+        <textarea id="userInput" rows="1" placeholder="Ask StudyMate anything about your studies..." required></textarea>
+        <div class="composer-bottom"><span>StudyMate can make mistakes. Verify important information.</span><button id="sendBtn" type="submit">Send ↑</button></div>
+      </form>
+      <div class="footer-note">Powered by Gemini · Educational use</div>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
